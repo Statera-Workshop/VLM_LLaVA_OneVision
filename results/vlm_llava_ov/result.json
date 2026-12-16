@@ -1,0 +1,73 @@
+{
+  "model": "vlm_llava_ov",
+  "group": "VLM",
+  "stage": "S-infer",
+  "metric": "exist_acc_FL36",
+  "value": 0.79,
+  "baseline": 0.5,
+  "criteria": {
+    "metric_min": 0.55
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-15 17:16:39",
+  "extra": {
+    "item": "LLaVA_OneVision",
+    "hf": "llava-hf/llava-onevision-qwen2-0.5b-ov-hf",
+    "transformers": "4.57.6",
+    "images": 300,
+    "count_acc": 0.1167,
+    "count_majority_baseline": 0.1467,
+    "parse_rate": 1.0,
+    "sec_per_question": 0.296,
+    "examples": [
+      {
+        "id": "test_00000",
+        "count_gt": 10,
+        "count_ans": 5,
+        "asked": "S",
+        "present": true,
+        "ans": "yes"
+      },
+      {
+        "id": "test_00001",
+        "count_gt": 4,
+        "count_ans": 3,
+        "asked": "Y",
+        "present": true,
+        "ans": "yes"
+      },
+      {
+        "id": "test_00002",
+        "count_gt": 4,
+        "count_ans": 3,
+        "asked": "I",
+        "present": true,
+        "ans": "yes"
+      },
+      {
+        "id": "test_00003",
+        "count_gt": 7,
+        "count_ans": 4,
+        "asked": "K",
+        "present": false,
+        "ans": "no, there is no letter k in"
+      },
+      {
+        "id": "test_00004",
+        "count_gt": 7,
+        "count_ans": 4,
+        "asked": "sneaker",
+        "present": false,
+        "ans": "no"
+      }
+    ],
+    "peak_vram_gb": 1.98,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": null,
+  "last10_loss": null,
+  "steps": 0,
+  "gpu_h": 0.051,
+  "end": "2026-12-15 17:19:45"
+}
