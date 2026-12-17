@@ -22,6 +22,12 @@ Paper: Li et al., LLaVA-OneVision (arXiv:2408.03326)
 |---|---|---|---|---|---|---|---|
 | vlm_llava_ov | 777 | pass | exist_acc_FL36 | 0.790 | - -> - | 0.05 | count_acc=0.117, count_majority_baseline=0.147, parse_rate=1.000, peak_vram_gb=1.980 |
 
+Reference - left / right relation (VLM_Scene_Reasoning):
+
+| run | seed | S verdict | metric | value | loss first 10 % -> last 10 % | GPU-h | details |
+|---|---|---|---|---|---|---|---|
+| vlm_scene_llava | 777 | fail(below_min) | left_right_acc_FL36 | 0.495 | - -> - | 0.03 | parse_rate=1.000, questions=293, peak_vram_gb=1.980 |
+
 S verdict rule (S-infer / S-run): loads, runs on every sample with finite output, and the value is at least the job's minimum (stored in `results/<run>/result.json`); nothing is trained.
 
 ## Weights (Release v1.0)
