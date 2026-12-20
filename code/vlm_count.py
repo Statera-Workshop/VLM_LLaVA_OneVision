@@ -56,6 +56,10 @@ def ask(model, proc, img, q, dev):
     conv = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": q}]}]
     prompt = proc.apply_chat_template(conv, add_generation_prompt=True)
     inp = proc(images=img, text=prompt, return_tensors="pt").to(dev)
+    if getattr(model.config, "model_type", "") == "gemma3":
+        # transformers 4.57 builds Gemma 3's bidirectional image-token mask with an or_mask_function that needs
+        # torch >= 2.6; we keep torch 2.5.1, so image tokens use the plain causal mask (noted in the result).
+        inp.pop("token_type_ids", None)
     for k, v in inp.items():
         if torch.is_floating_point(v):
             inp[k] = v.to(torch.float16)
