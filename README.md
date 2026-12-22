@@ -28,6 +28,16 @@ Reference - left / right relation (VLM_Scene_Reasoning):
 |---|---|---|---|---|---|---|---|
 | vlm_scene_llava | 777 | fail(below_min) | left_right_acc_FL36 | 0.495 | - -> - | 0.03 | parse_rate=1.000, questions=293, peak_vram_gb=1.980 |
 
+## Known failures - challengers welcome
+
+These runs of this repository did not pass the S rule. They are kept as they are: no tuning was done after the failure. The mean in the Status table uses the passing runs only, so read it together with this table. The verdict, the reason and the full logs (`results/<run>/result.json`, `loss.jsonl`) are published so that the failure can be checked.
+
+| run | seed | S verdict | reason / value |
+|---|---|---|---|
+| vlm_scene_llava | 777 | fail(below_min) | 0.4948805460750853 < 0.55 |
+
+**Looking for challengers.** If you can make this method converge or pass on the same data and budget - a fix, a better setting, a bug report in `code/` - please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files. The S rule above is the bar; a run that meets it will be added to this table with credit.
+
 S verdict rule (S-infer / S-run): loads, runs on every sample with finite output, and the value is at least the job's minimum (stored in `results/<run>/result.json`); nothing is trained.
 
 ## Weights (Release v1.0)
